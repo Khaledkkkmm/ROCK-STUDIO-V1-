@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <title>ROCK STUDIO V1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ROCK STUDIO V1">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 39 13v19L24 42 9 32V13L24 4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m17 16 7-5 7 5-2 4h-3l-2-2-2 2h-3l-2-4Zm-2 9 5-3 4 3 4-2 5 4-4 7H19l-4-9Z" fill="currentColor"/><path d="m18 18 2 1m10-1-2 1" stroke="#0b0d12" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <span><strong>ROCK <i>STUDIO</i></strong><small>SCREEN RECORDER · V1</small></span>
+      </a>
+      <div class="sidebar-label">مساحة العمل</div>
+      <nav class="navigation" aria-label="القائمة الرئيسية">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>الرئيسية</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>الإعدادات</button>
+        <button class="nav-item" data-page="gallery"><span class="nav-icon">▤</span>المعرض<span class="nav-count" id="gallery-count">0</span></button>
+        <button class="nav-item" data-page="about"><span class="nav-icon">ⓘ</span>معلومات التطبيق</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="shortcut-card">
+          <div class="shortcut-heading"><span class="live-dot"></span> اختصارات سريعة</div>
+          <div class="shortcut-line"><span>بدء / إيقاف مؤقت</span><kbd>F9</kbd></div>
+          <div class="shortcut-line"><span>إيقاف وحفظ</span><kbd>F8</kbd></div>
+        </div>
+        <button class="theme-switch" id="theme-toggle"><span class="nav-icon">☼</span><span>المظهر</span><span class="theme-label">داكن</span></button>
+        <div class="sidebar-foot">صُنع بشغف <span>♥</span> للمبدعين</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">ROCK STUDIO <span>/</span> <b id="page-breadcrumb">الرئيسية</b></div>
+        <div class="topbar-right"><span class="status-chip"><span class="live-dot"></span><span id="top-status">جاهز للتسجيل</span></span><button class="avatar" title="KHALED ABD EL MONIEM">K</button></div>
+      </header>
+
+      <div class="page-content">
+        <section class="page active-page" id="page-home">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> مساحة تسجيل احترافية</div>
+              <h1>كل لحظة تستحق<br><span>أن تُسجّل.</span></h1>
+              <p>التقط شاشتك بجودة عالية، وخلّي ROCK STUDIO يهتم بالباقي.</p>
+              <div class="hero-actions">
+                <button class="button button-primary" id="record-button"><span class="record-icon"></span><span id="record-button-text">ابدأ التسجيل</span><kbd>F9</kbd></button>
+                <button class="button button-outline" id="scan-button"><span>✦</span> فحص الجهاز</button>
+              </div>
+              <div class="scan-result" id="scan-result" role="status" hidden></div>
+            </div>
+            <div class="lion-stage" aria-label="شعار الأسد المتحرك">
+              <div class="lion-orbit orbit-one"></div><div class="lion-orbit orbit-two"></div>
+              <div class="lion-halo"></div>
+              <svg id="lion-source" class="lion-art" viewBox="0 0 280 300" role="img" aria-label="رسم أسد">
+                <defs><linearGradient id="mane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe2a0"/><stop offset=".48" stop-color="#f2a94b"/><stop offset="1" stop-color="#bb6528"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff0cb"/><stop offset="1" stop-color="#d89a57"/></linearGradient></defs>
+                <path d="M140 18c-24 0-40 16-52 28L57 39l3 34c-17 18-30 43-31 70-2 48 26 98 72 119l-5 20 44-12 44 12-5-20c46-21 74-71 72-119-1-27-14-52-31-70l3-34-31 7c-12-12-28-28-52-28Z" fill="url(#mane)" stroke="#ffda91" stroke-width="3"/>
+                <path d="m90 88-26-16 7 38 20 8m99-30 26-16-7 38-20 8" fill="#9a4f2e" stroke="#ffd28a" stroke-width="3"/>
+                <path d="M140 72c-37 0-61 25-63 63-2 39 21 78 63 97 42-19 65-58 63-97-2-38-26-63-63-63Z" fill="url(#face)" stroke="#fff0cb" stroke-width="2"/>
+                <path d="M88 130c14-13 30-13 44-4l-3 15c-16 8-29 3-41-11Zm104 0c-14-13-30-13-44-4l3 15c16 8 29 3 41-11Z" fill="#45312b"/>
+                <ellipse cx="111" cy="135" rx="4" ry="5" fill="#f3c35f"/><ellipse cx="169" cy="135" rx="4" ry="5" fill="#f3c35f"/>
+                <path d="m140 155-11 12c0 8 22 8 22 0l-11-12Z" fill="#694136"/><path d="M140 167c-1 18-18 17-24 11m24-11c1 18 18 17 24 11" fill="none" stroke="#765144" stroke-width="4" stroke-linecap="round"/>
+                <path d="M94 163 66 158m31 16-32 3m121-14 28-5m-31 21 32 3" stroke="#fff3d4" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              </svg>
+              <div class="lion-caption"><span class="live-dot"></span> جاهز لالتقاط إبداعك</div>
+            </div>
+            <div class="hero-grain"></div>
+          </div>
+
+          <div class="section-heading"><div><span class="section-kicker">تحكّمك يبدأ من هنا</span><h2>نظرة سريعة</h2></div><span class="section-meta">ROCK STUDIO V1</span></div>
+          <div class="overview-grid">
+            <article class="overview-card"><div class="card-icon purple">◫</div><div><span>جودة التسجيل</span><strong id="summary-quality">1080p <small>Full HD</small></strong></div><span class="card-arrow">↗</span></article>
+            <article class="overview-card"><div class="card-icon orange">◷</div><div><span>معدل الإطارات</span><strong id="summary-fps">60 <small>FPS</small></strong></div><span class="card-arrow">↗</span></article>
+            <article class="overview-card"><div class="card-icon green">▣</div><div><span>التسجيلات المحفوظة</span><strong id="summary-recordings">0 <small>فيديو</small></strong></div><span class="card-arrow">↗</span></article>
+          </div>
+          <div class="bottom-grid">
+            <section class="panel device-panel"><div class="panel-heading"><div><span class="panel-icon">⌘</span><h3>جهازك في لمحة</h3></div><button class="text-button" id="quick-scan">تحديث الفحص ←</button></div><div class="device-summary" id="device-summary"><div class="placeholder-bar"></div><div class="placeholder-bar short"></div><span>اضغط «فحص الجهاز» للتعرّف على إمكانيات جهازك</span></div></section>
+            <section class="panel recent-panel"><div class="panel-heading"><div><span class="panel-icon">▤</span><h3>آخر تسجيلاتك</h3></div><button class="text-button" data-open-page="gallery">عرض الكل ←</button></div><div class="recent-empty"><span class="empty-icon">◉</span><strong>مساحة إبداعك تبدأ هنا</strong><span>تسجيلاتك المحفوظة بتظهر لك في المعرض.</span></div></section>
+          </div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-title"><div class="eyebrow"><span class="eyebrow-line"></span> خصّص تجربتك</div><h1>إعدادات <span>التسجيل</span></h1><p>اضبط جودة الفيديو ومصادر الصوت قبل ما تبدأ.</p></div>
+          <div class="settings-grid">
+            <section class="panel settings-panel"><div class="panel-heading"><div><span class="panel-icon">♫</span><div><h3>مصادر الصوت</h3><span class="panel-subtitle">اختار الصوت اللي يناسب تسجيلك</span></div></div></div>
+              <label class="setting-row"><span class="setting-symbol purple">◖</span><span class="setting-copy"><strong>صوت الجهاز</strong><small>التقاط الصوت الخارج من الكمبيوتر</small></span><input type="checkbox" class="toggle" id="system-audio"></label>
+              <label class="setting-row"><span class="setting-symbol orange">♩</span><span class="setting-copy"><strong>الميكروفون</strong><small>استخدم الميكروفون للتعليق الصوتي</small></span><input type="checkbox" class="toggle" id="microphone-audio"></label>
+              <div class="audio-note" id="audio-note">فعّل مصدرًا واحدًا أو الاثنين معًا لمزج الصوت تلقائيًا.</div>
+            </section>
+            <section class="panel settings-panel"><div class="panel-heading"><div><span class="panel-icon">▧</span><div><h3>جودة الفيديو</h3><span class="panel-subtitle">اختر الدقة ومعدل الإطارات المستهدف</span></div></div></div>
+              <label class="field-label" for="resolution">دقة الإخراج <span>تتأثر بدقة الشاشة وإمكانيات الجهاز</span></label>
+              <select id="resolution" class="select-field"><option value="1080">1080p · Full HD</option><option value="1440">1440p · QHD</option><option value="2160">2160p · 4K</option></select>
+              <label class="field-label fps-label" for="frame-rate">معدل الإطارات <span>المعدل المستهدف، وقد يقل حسب الجهاز</span></label>
+              <select id="frame-rate" class="select-field"><option value="60">60 إطارًا في الثانية</option><option value="120">120 إطارًا في الثانية</option></select>
+              <div class="quality-foot"><span class="live-dot"></span> تسجيل WebM محفوظ محليًا على جهازك</div>
+            </section>
+          </div>
+          <section class="panel shortcuts-panel"><div class="panel-heading"><div><span class="panel-icon">⌨</span><div><h3>اختصارات لوحة المفاتيح</h3><span class="panel-subtitle">تعمل حتى لو كانت نافذة التطبيق بالخلفية</span></div></div></div><div class="shortcut-setting"><span>بدء التسجيل أو إيقافه مؤقتًا</span><kbd>F9</kbd></div><div class="shortcut-setting"><span>إنهاء التسجيل وحفظ الملف</span><kbd>F8</kbd></div></section>
+        </section>
+
+        <section class="page" id="page-gallery">
+          <div class="page-title gallery-title"><div><div class="eyebrow"><span class="eyebrow-line"></span> لحظاتك محفوظة</div><h1>معرض <span>التسجيلات</span></h1><p>كل فيديو بتسجّله هتلاقيه هنا، محفوظ على جهازك.</p></div><button class="button button-outline" id="refresh-gallery">↻ تحديث المعرض</button></div>
+          <div id="gallery-list" class="gallery-grid"></div>
+        </section>
+
+        <section class="page" id="page-about">
+          <div class="about-wrap panel"><div class="about-logo"><span class="brand-mark large-mark">♌</span><span class="eyebrow"><span class="eyebrow-line"></span> عن التطبيق</span><h1>ROCK <span>STUDIO</span></h1><p class="about-version">الإصدار 1.0 · مساحة تسجيلك الخاصة</p></div>
+            <div class="about-lion"><div class="lion-halo"></div><svg class="lion-art" viewBox="0 0 280 300" aria-label="رسم أسد"><use href="#lion-source"/></svg><span>بكل فخر</span></div>
+            <div class="about-message"><span class="quote-mark">“</span><h2>شكرًا لاختيارك<br><span>ROCK STUDIO</span></h2><p>اتصمّم التطبيق ده عشان يساعدك توثّق أفكارك، وتشارك لحظاتك، وتحكي قصتك بالصوت والصورة. نتمنى لك تسجيلات مليانة إبداع.</p><div class="developer"><span class="developer-avatar">K</span><span><small>تطوير</small><strong>KHALED ABD EL MONIEM</strong></span></div></div>
+          </div>
+        </section>
+      </div>
+      <footer class="footer"><span>© 2026 ROCK STUDIO V1</span><span>تسجيلك يفضل على جهازك <span class="privacy-lock">◆</span></span></footer>
+    </main>
+  </div>
+  <div class="splash-screen" id="splash-screen">
+    <div class="splash-content"><div class="splash-lion"><svg class="lion-art" viewBox="0 0 280 300" aria-hidden="true"><use href="#lion-source"/></svg></div><div class="splash-brand">ROCK <span>STUDIO</span></div><div class="splash-version">SCREEN RECORDER · V1</div><div class="splash-progress"><span id="splash-fill"></span></div><div class="splash-percent" id="splash-percent">0%</div></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="scan-overlay" id="scan-overlay" hidden><div class="scan-modal"><div class="scan-emblem">⌘</div><span class="eyebrow"><span class="eyebrow-line"></span> فحص سريع وآمن</span><h2 id="scan-title">بنجهّز مساحة التسجيل...</h2><p id="scan-description">بنراجع معلومات الجهاز والشاشة.</p><div class="progress-track"><div class="progress-fill" id="scan-progress"></div></div><div class="progress-label"><span>فحص الجهاز</span><strong id="scan-percent">0%</strong></div></div></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
